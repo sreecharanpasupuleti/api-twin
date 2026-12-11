@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API-Twin — Instant Mock Backend &amp; Chaos-Testing Simulator</title>
+  <meta name="description" content="Paste any JSON sample to generate a live mock REST API endpoint, TypeScript interfaces, and Chaos Mode (latency &amp; 500 error injection) for frontend testing." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="nav">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <div>
+          <h1>API-Twin</h1>
+          <p class="sub">Instant Mock Backend, TypeScript Generator &amp; Chaos-Testing Simulator</p>
+        </div>
+      </div>
+      <button id="btnPricing" class="btn btn-gold">Team Chaos Pro ($15/mo)</button>
+    </header>
+
+    <div class="grid-main">
+      <!-- Left: JSON Schema & Chaos Controls -->
+      <section class="card">
+        <div class="card-head">
+          <h2>1. Paste Sample JSON</h2>
+          <div class="presets">
+            <button class="pill" data-preset="orders">🛒 Orders</button>
+            <button class="pill" data-preset="users">👤 Users</button>
+            <button class="pill" data-preset="metrics">📊 Events</button>
+          </div>
+        </div>
+
+        <textarea id="jsonInput" rows="8">{
+  "id": 101,
+  "customerName": "Alex Rivera",
+  "email": "alex@example.com",
+  "amount": 49.99,
+  "status": "paid",
+  "isVip": true
+}</textarea>
+        <p id="jsonErr" class="err-msg hidden"></p>
+
+        <div class="chaos-box">
+          <h3>2. Chaos &amp; Load Settings</h3>
+          <div class="sliders">
+            <label>
+              <span>Rows: <strong id="vCount">5</strong></span>
+              <input id="rCount" type="range" min="1" max="25" value="5" />
+            </label>
+            <label>
+              <span>Latency: <strong id="vDelay">200</strong>ms</span>
+              <input id="rDelay" type="range" min="0" max="3000" step="100" value="200" />
+            </label>
+            <label>
+              <span>Chaos Error Rate: <strong id="vFail">20</strong>%</span>
+              <input id="rFail" type="range" min="0" max="100" step="5" value="20" />
+            </label>
+          </div>
+          <label class="chk">
+            <input id="chkEmpty" type="checkbox" />
+            <span>Simulate Empty State (<code>data: []</code>)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Right: Live Endpoint, Fire Request & TS Interface -->
+      <section class="card">
+        <h2>3. Live Mock Endpoint &amp; Console</h2>
+
+        <div class="endpoint-row">
+          <input id="endpointUrl" type="text" readonly />
+          <button id="btnCopyUrl" class="btn">Copy URL</button>
+          <button id="btnFire" class="btn btn-primary">Fire Request ⚡</button>
+        </div>
+
+        <div class="console-head">
+          <span id="respStatus" class="status-pill">Ready — click Fire Request ⚡</span>
+          <span id="respTime" class="time-pill"></span>
+        </div>
+        <pre id="respBody" class="code-box">Click "Fire Request ⚡" to hit your live serverless mock + chaos endpoint.</pre>
+
+        <div class="ts-head">
+          <h3>Auto-Generated TypeScript Interface</h3>
+          <button id="btnCopyTs" class="btn">Copy TS</button>
+        </div>
+        <pre id="tsOut" class="code-box ts-box"></pre>
+      </section>
+    </div>
+  </div>
+
+  <!-- Team Chaos Pro Modal -->
+  <div id="pricingModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚡ API-Twin Team Chaos Pro</h3>
+        <button id="btnCloseModal" class="btn">✕</button>
+      </div>
+      <p class="modal-sub">Stop waiting on backend teams and catch loading/error UI bugs before production.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h4>Free</h4>
+          <p class="price">$0</p>
+          <ul>
+            <li>Instant JSON → live mock URL</li>
+            <li>Latency &amp; 500/429 Chaos Mode</li>
+            <li>Auto TypeScript interface generator</li>
+          </ul>
+        </div>
+        <div class="tier tier-pro">
+          <h4>Team Chaos Pro</h4>
+          <p class="price">$15 <span>/ month</span></p>
+          <ul>
+            <li>Stateful CRUD persistence (POST/PATCH/DELETE)</li>
+            <li>GraphQL &amp; OpenAPI import</li>
+            <li>CI/CD Playwright chaos test presets</li>
+          </ul>
+          <button id="btnWaitlist" class="btn btn-gold full-w">Join Chaos Pro Waitlist</button>
+        </div>
+      </div>
+      <p id="waitlistMsg" class="waitlist-msg"></p>
+    </div>
+  </div>
+
+  <script src="js/twin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
